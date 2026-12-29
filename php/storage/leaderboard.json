@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "player_name": "Aarav S.",
+        "vehicle_name": "Civic Sedan CS-3",
+        "score": 1125,
+        "accuracy_percent": 94.2,
+        "center_offset_meters": 0.08,
+        "heading_error_deg": 1.2,
+        "collisions": 0,
+        "elapsed_seconds": 29.4,
+        "grade": "S",
+        "mission_passed": true,
+        "created_at": "2026-12-28 10:15:00"
+    },
+    {
+        "id": 2,
+        "player_name": "Diya M.",
+        "vehicle_name": "Civic Sedan CS-3",
+        "score": 1010,
+        "accuracy_percent": 88.5,
+        "center_offset_meters": 0.14,
+        "heading_error_deg": 2.4,
+        "collisions": 0,
+        "elapsed_seconds": 38.1,
+        "grade": "A",
+        "mission_passed": true,
+        "created_at": "2026-12-28 11:20:00"
+    },
+    {
+        "id": 3,
+        "player_name": "Rohan K.",
+        "vehicle_name": "Civic Sedan CS-3",
+        "score": 840,
+        "accuracy_percent": 81.0,
+        "center_offset_meters": 0.22,
+        "heading_error_deg": 3.8,
+        "collisions": 1,
+        "elapsed_seconds": 44.8,
+        "grade": "B",
+        "mission_passed": true,
+        "created_at": "2026-12-28 14:05:00"
+    }
+]

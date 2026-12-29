@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realistic Mini Driving Simulator</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <!-- 3D WebGL Viewport -->
+    <div id="canvas-container"></div>
+
+    <div id="loading-banner" class="loading-banner">
+        Loading XML configurations &amp; 3D environment...
+    </div>
+
+    <!-- Main Menu Screen -->
+    <section id="screen-menu" class="screen">
+        <div class="menu-card">
+            <div class="badge-row">
+                <span id="status-java" class="status-pill">Java API: Checking...</span>
+                <span id="status-php" class="status-pill">PHP: Checking...</span>
+            </div>
+
+            <h1>Realistic Mini Driving Simulator</h1>
+            <p class="menu-subtitle">
+                Navigate Greenview District, enter the plaza lot, and park cleanly inside the marked bay.
+            </p>
+
+            <div id="menu-xml-meta" class="xml-meta-bar">
+                Loading XML configuration...
+            </div>
+
+            <div class="input-group">
+                <label for="player-name-input">Driver Name</label>
+                <input id="player-name-input" type="text" maxlength="24" placeholder="Enter your name" value="Student Driver">
+            </div>
+
+            <button id="btn-start" class="btn btn-primary">Start Driving Mission</button>
+
+            <div class="menu-actions-row">
+                <button id="btn-instructions" class="btn btn-secondary">Instructions</button>
+                <button id="btn-leaderboard" class="btn btn-secondary">Leaderboard</button>
+                <button id="btn-xml-viewer" class="btn btn-secondary">XML Configs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- In-Game HUD -->
+    <section id="screen-hud" class="screen">
+        <div class="hud-top">
+            <div class="hud-panel mission-box">
+                <div class="mission-kicker">Active Mission</div>
+                <div id="hud-mission-text">Drive to Plaza Entrance</div>
+                <div id="hud-mission-sub">Follow the boulevard and turn right into the plaza.</div>
+                <div id="hud-park-progress-wrap" class="park-progress-wrap">
+                    <div id="hud-park-progress" class="park-progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="hud-panel hud-center-metrics">
+                <div class="metric">
+                    <span>Time</span>
+                    <strong id="hud-timer">00:00</strong>
+                </div>
+                <div class="metric">
+                    <span>Est. Score</span>
+                    <strong id="hud-score">1000</strong>
+                </div>
+                <div class="metric">
+                    <span>Collisions</span>
+                    <strong id="hud-collisions">0/5</strong>
+                </div>
+                <div class="hud-btn-group">
+                    <button id="btn-hud-camera" class="hud-icon-btn" title="Switch Camera (C)">
+                        <span id="hud-camera-label">Chase Cam</span>
+                    </button>
+                    <button id="btn-hud-restart" class="hud-icon-btn" title="Restart Mission (R)">Restart</button>
+                    <button id="btn-hud-pause" class="hud-icon-btn" title="Pause (P)">Pause</button>
+                </div>
+            </div>
+
+            <div class="hud-panel radar-box">
+                <canvas id="hud-radar" width="128" height="128"></canvas>
+                <span class="radar-caption">District Radar</span>
+            </div>
+        </div>
+
+        <div id="hud-toast" class="hud-toast"></div>
+
+        <div class="hud-bottom">
+            <div class="hud-panel controls-hint">
+                <kbd>W</kbd>/<kbd>↑</kbd> Accelerate &nbsp;·&nbsp;
+                <kbd>S</kbd>/<kbd>↓</kbd> Brake / Reverse &nbsp;·&nbsp;
+                <kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> Steer &nbsp;·&nbsp;
+                <kbd>Space</kbd> Handbrake &nbsp;·&nbsp;
+                <kbd>C</kbd> Camera &nbsp;·&nbsp;
+                <kbd>R</kbd> Restart
+            </div>
+
+            <div class="hud-panel speedometer-box">
+                <div id="hud-gear-value" class="gear-pill" data-gear="N">N</div>
+                <svg class="speed-svg" viewBox="0 0 160 100">
+                    <defs>
+                        <linearGradient id="speedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="65%" stop-color="#22c55e"/>
+                            <stop offset="100%" stop-color="#f59e0b"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="speed-bg-arc" d="M 20 88 A 66 66 0 1 1 140 88"/>
+                    <path id="hud-speed-arc" class="speed-fg-arc" d="M 20 88 A 66 66 0 1 1 140 88"/>
+                </svg>
+                <div class="speed-readout">
+                    <div id="hud-speed-value">0</div>
+                    <div class="speed-unit">KM/H</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructions Modal -->
+    <div id="modal-instructions" class="modal-backdrop">
+        <div class="modal-card">
+            <h2>Driving Controls &amp; Mission Rules</h2>
+            <ul class="instructions-list">
+                <li><strong>Accelerate / Brake / Reverse:</strong> Use <code>W</code> / <code>S</code> or <code>↑</code> / <code>↓</code>. Press <code>Space</code> for immediate handbrake.</li>
+                <li><strong>Steering:</strong> Use <code>A</code> / <code>D</code> or <code>←</code> / <code>→</code> for smooth front-wheel steering.</li>
+                <li><strong>Mission Objective:</strong> Drive east down Greenview Blvd, turn south into the Plaza Parking Lot, and park centered inside the green-highlighted <strong>Bay #4</strong>.</li>
+                <li><strong>Hold to Confirm:</strong> Align within bay tolerances and come to a stop for 1.5 seconds to lock in your score.</li>
+                <li><strong>Scoring &amp; Penalties:</strong> Java ScoringEngine grades center accuracy, heading angle, completion speed, and deducts points for collisions with buildings, trees, signs, or parked cars.</li>
+            </ul>
+            <div class="modal-actions">
+                <button id="btn-close-instructions" class="btn btn-primary" style="width:auto;margin:0;">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="modal-pause" class="modal-backdrop">
+        <div class="modal-card" style="width:min(380px,100%);text-align:center;">
+            <h2>Simulation Paused</h2>
+            <p class="menu-subtitle">Take a breather or restart your parking run.</p>
+            <div style="display:grid;gap:10px;margin-top:16px;">
+                <button id="btn-resume" class="btn btn-primary" style="margin:0;">Resume Driving</button>
+                <button id="btn-pause-restart" class="btn btn-secondary">Restart Mission</button>
+                <button id="btn-pause-menu" class="btn btn-secondary">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission Complete Modal -->
+    <div id="modal-complete" class="modal-backdrop">
+        <div class="modal-card wide">
+            <div class="complete-header">
+                <div>
+                    <h2 id="complete-title" class="complete-title pass">Parking Mission Complete!</h2>
+                    <p id="complete-subtitle" class="complete-subtitle">Master Driver</p>
+                </div>
+                <div id="complete-grade" class="grade-badge grade-s">S</div>
+            </div>
+
+            <div class="results-grid">
+                <div class="res-item"><span>Final Score</span><strong id="res-final-score">0</strong></div>
+                <div class="res-item"><span>Accuracy</span><strong id="res-accuracy">0%</strong></div>
+                <div class="res-item"><span>Center Offset</span><strong id="res-offset">0.00 m</strong></div>
+                <div class="res-item"><span>Angle Error</span><strong id="res-angle">0.0°</strong></div>
+                <div class="res-item"><span>Elapsed Time</span><strong id="res-time">0.0 s</strong></div>
+                <div class="res-item"><span>Collisions</span><strong id="res-collisions">0</strong></div>
+                <div class="res-item"><span>Time Bonus</span><strong id="res-time-bonus">+0</strong></div>
+                <div class="res-item"><span>Penalties</span><strong id="res-penalty">-0</strong></div>
+            </div>
+
+            <div class="meta-notes">
+                <div><strong>Scoring Engine:</strong> <span id="res-eval-source">-</span></div>
+                <div><strong>Database Persistence:</strong> <span id="res-save-status">-</span></div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btn-complete-menu" class="btn btn-secondary">Main Menu</button>
+                <button id="btn-complete-leaderboard" class="btn btn-secondary">Leaderboard</button>
+                <button id="btn-complete-restart" class="btn btn-primary" style="width:auto;margin:0;">Drive Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="modal-leaderboard" class="modal-backdrop">
+        <div class="modal-card wide">
+            <h2>Top Drivers &amp; Statistics</h2>
+            <p id="leaderboard-source" class="menu-subtitle" style="margin-bottom:12px;">Source: Checking...</p>
+            <div id="leaderboard-stats" class="stats-row"></div>
+            <table class="lb-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Driver</th>
+                        <th>Score</th>
+                        <th>Accuracy</th>
+                        <th>Collisions</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+            </table>
+            <div class="modal-actions">
+                <button id="btn-close-leaderboard" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- XML Config Inspector Modal -->
+    <div id="modal-xml" class="modal-backdrop">
+        <div class="modal-card wide">
+            <h2>Active XML Configurations</h2>
+            <p class="menu-subtitle">These parameters were parsed directly from <code>config/*.xml</code> at startup.</p>
+            <div id="xml-summary-grid" class="xml-grid"></div>
+            <div class="modal-actions">
+                <button id="btn-close-xml" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

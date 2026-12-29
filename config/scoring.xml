@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scoringConfig version="1.0">
+    <parameters>
+        <baseScore>1000</baseScore>
+        <positionWeight>0.60</positionWeight>
+        <angleWeight>0.40</angleWeight>
+        <timeBonusMax>250</timeBonusMax>
+        <parTimeSeconds>45</parTimeSeconds>
+        <collisionPenalty>120</collisionPenalty>
+        <maxAllowedCollisions>5</maxAllowedCollisions>
+        <minPassScore>500</minPassScore>
+        <perfectCenterThresholdMeters>0.18</perfectCenterThresholdMeters>
+        <perfectAngleThresholdDeg>3.0</perfectAngleThresholdDeg>
+    </parameters>
+
+    <grades>
+        <grade letter="S" minScore="1100" label="Master Driver"/>
+        <grade letter="A" minScore="920" label="Precision Parker"/>
+        <grade letter="B" minScore="760" label="Skilled Driver"/>
+        <grade letter="C" minScore="500" label="Licensed Pass"/>
+        <grade letter="F" minScore="0" label="Needs Practice"/>
+    </grades>
+</scoringConfig>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<environmentConfig version="1.0">
+    <world>
+        <name>Greenview District Plaza</name>
+        <groundSize>180</groundSize>
+        <grassColor>#4f6d43</grassColor>
+        <asphaltColor>#2d3136</asphaltColor>
+        <sidewalkColor>#a5a7a3</sidewalkColor>
+    </world>
+
+    <atmosphere>
+        <skyTopColor>#4a89c8</skyTopColor>
+        <skyHorizonColor>#cfe3f4</skyHorizonColor>
+        <fogColor>#c8dceb</fogColor>
+        <fogNear>48</fogNear>
+        <fogFar>155</fogFar>
+        <sunPosition x="42" y="56" z="28"/>
+        <sunColor>#fff4dd</sunColor>
+        <sunIntensity>2.1</sunIntensity>
+        <ambientColor>#b7cde3</ambientColor>
+        <ambientIntensity>0.75</ambientIntensity>
+        <hemisphereSkyColor>#9fd0ff</hemisphereSkyColor>
+        <hemisphereGroundColor>#5a574e</hemisphereGroundColor>
+        <shadowMapSize>2048</shadowMapSize>
+    </atmosphere>
+
+    <roads>
+        <!-- Main horizontal boulevard, plaza entry driveway, and perimeter streets -->
+        <segment id="main_blvd" x="0" z="-24" width="110" length="11" lanes="2"/>
+        <segment id="plaza_driveway" x="0" z="-12.25" width="14" length="13" lanes="2"/>
+        <segment id="east_ave" x="34" z="0" width="11" length="86" lanes="2"/>
+        <segment id="west_ave" x="-36" z="0" width="11" length="86" lanes="2"/>
+        <segment id="south_st" x="0" z="32" width="81" length="10" lanes="2"/>
+    </roads>
+
+    <parkingLot>
+        <center x="0" z="6"/>
+        <size width="34" length="24"/>
+        <entrySide>north</entrySide>
+        <bays>
+            <bay id="BAY-1" x="-11" z="11" width="3.1" length="5.6" headingDeg="0" occupied="true" carColor="#8b3a3a"/>
+            <bay id="BAY-2" x="-5.5" z="11" width="3.1" length="5.6" headingDeg="0" occupied="false"/>
+            <bay id="BAY-3" x="0" z="11" width="3.1" length="5.6" headingDeg="0" occupied="true" carColor="#7a828a"/>
+            <bay id="BAY-4" x="5.5" z="11" width="3.1" length="5.6" headingDeg="0" occupied="false"/>
+            <bay id="BAY-5" x="11" z="11" width="3.1" length="5.6" headingDeg="0" occupied="true" carColor="#d5d8dc"/>
+        </bays>
+    </parkingLot>
+
+    <buildings>
+        <building id="city_hall_annex" x="-18" z="-41" width="18" depth="13" height="14" facade="#d8d1c5" trim="#6a655e" floors="4"/>
+        <building id="tech_center" x="10" z="-42" width="22" depth="14" height="18" facade="#b9c6d1" trim="#3c4c5c" floors="5"/>
+        <building id="corner_cafe" x="-50" z="-40" width="13" depth="12" height="8" facade="#c68d6d" trim="#4f3b31" floors="2"/>
+        <building id="brick_apartments" x="-51" z="-6" width="13" depth="20" height="15" facade="#9c5a4a" trim="#ded6cc" floors="4"/>
+        <building id="medical_clinic" x="-50" z="24" width="13" depth="16" height="10" facade="#e2e5e8" trim="#4a6d85" floors="3"/>
+        <building id="office_tower" x="51" z="-12" width="15" depth="22" height="21" facade="#9aaab8" trim="#34404d" floors="6"/>
+        <building id="retail_block" x="50" z="18" width="14" depth="16" height="9" facade="#cbbca6" trim="#574e44" floors="2"/>
+        <building id="south_library" x="-12" z="47" width="22" depth="12" height="11" facade="#c7bfb2" trim="#545d66" floors="3"/>
+        <building id="south_gallery" x="18" z="47" width="18" depth="12" height="9" facade="#d4c7b4" trim="#685f56" floors="2"/>
+    </buildings>
+
+    <trees>
+        <tree x="-27" z="-16" scale="1.05"/>
+        <tree x="-15" z="-16" scale="0.95"/>
+        <tree x="15" z="-16" scale="1.10"/>
+        <tree x="27" z="-16" scale="0.98"/>
+        <tree x="-25" z="22" scale="1.08"/>
+        <tree x="25" z="22" scale="1.02"/>
+        <tree x="-27" z="-31" scale="1.15"/>
+        <tree x="27" z="-31" scale="1.10"/>
+        <tree x="42" z="-34" scale="1.00"/>
+        <tree x="-43" z="10" scale="1.12"/>
+        <tree x="42" z="35" scale="1.05"/>
+        <tree x="-3" z="41" scale="0.96"/>
+    </trees>
+
+    <streetlights>
+        <light x="-24" z="-18" rotDeg="0"/>
+        <light x="0" z="-18" rotDeg="0"/>
+        <light x="24" z="-18" rotDeg="0"/>
+        <light x="-24" z="-30" rotDeg="180"/>
+        <light x="24" z="-30" rotDeg="180"/>
+        <light x="28" z="0" rotDeg="-90"/>
+        <light x="-30" z="0" rotDeg="90"/>
+        <light x="-16" z="20" rotDeg="180"/>
+        <light x="16" z="20" rotDeg="180"/>
+    </streetlights>
+
+    <trafficSigns>
+        <sign type="STOP" x="27.5" z="-17.5" rotDeg="180"/>
+        <sign type="PARKING" x="-10.5" z="-12" rotDeg="0"/>
+        <sign type="SPEED_30" x="-28" z="-17.5" rotDeg="90"/>
+        <sign type="PARKING" x="10.5" z="-12" rotDeg="0"/>
+        <sign type="NO_ENTRY" x="27.5" z="25.5" rotDeg="-90"/>
+    </trafficSigns>
+</environmentConfig>

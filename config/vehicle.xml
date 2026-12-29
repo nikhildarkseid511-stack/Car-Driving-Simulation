@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vehicleConfig version="1.0">
+    <metadata>
+        <name>Civic Sedan CS-3</name>
+        <category>Compact Sedan</category>
+        <description>Balanced front-wheel-steer urban sedan tuned for precision parking.</description>
+    </metadata>
+
+    <dimensions>
+        <width>1.86</width>
+        <length>4.42</length>
+        <height>1.46</height>
+        <wheelbase>2.70</wheelbase>
+        <trackWidth>1.58</trackWidth>
+        <wheelRadius>0.34</wheelRadius>
+        <wheelWidth>0.24</wheelWidth>
+        <groundClearance>0.16</groundClearance>
+    </dimensions>
+
+    <physics>
+        <massKg>1320</massKg>
+        <maxSpeedKmh>56</maxSpeedKmh>
+        <maxReverseKmh>20</maxReverseKmh>
+        <acceleration>9.2</acceleration>
+        <reverseAcceleration>6.0</reverseAcceleration>
+        <brakeDeceleration>16.5</brakeDeceleration>
+        <coastDrag>2.6</coastDrag>
+        <lateralGrip>0.92</lateralGrip>
+        <maxSteerAngleDeg>34</maxSteerAngleDeg>
+        <steerSpeed>2.6</steerSpeed>
+        <steerReturnSpeed>3.8</steerReturnSpeed>
+        <suspensionRollFactor>0.032</suspensionRollFactor>
+        <suspensionPitchFactor>0.025</suspensionPitchFactor>
+    </physics>
+
+    <appearance>
+        <bodyColor>#2b5b84</bodyColor>
+        <secondaryColor>#1e242b</secondaryColor>
+        <glassColor>#1b2a38</glassColor>
+        <rimColor>#cfd6de</rimColor>
+        <headlightColor>#fff7dc</headlightColor>
+        <taillightColor>#e62222</taillightColor>
+    </appearance>
+
+    <camera>
+        <chaseDistance>7.2</chaseDistance>
+        <chaseHeight>3.1</chaseHeight>
+        <lookAheadDistance>3.5</lookAheadDistance>
+        <positionDamping>6.5</positionDamping>
+        <rotationDamping>5.5</rotationDamping>
+        <fov>54</fov>
+    </camera>
+</vehicleConfig>

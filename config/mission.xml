@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<missionConfig version="1.0">
+    <mission id="urban_parking_01">
+        <title>Downtown Bay Parking</title>
+        <subtitle>Drive along Greenview Blvd, enter the plaza lot, and park cleanly inside Bay #4.</subtitle>
+
+        <spawn>
+            <x>-24.0</x>
+            <z>-21.2</z>
+            <headingDeg>90</headingDeg>
+        </spawn>
+
+        <waypoint>
+            <x>0.0</x>
+            <z>-14.0</z>
+            <radius>6.5</radius>
+            <label>Enter Plaza Parking Lot</label>
+        </waypoint>
+
+        <targetBay>
+            <bayId>BAY-4</bayId>
+            <x>5.5</x>
+            <z>11.0</z>
+            <width>3.1</width>
+            <length>5.6</length>
+            <headingDeg>0</headingDeg>
+        </targetBay>
+
+        <tolerances>
+            <maxCenterOffsetMeters>0.75</maxCenterOffsetMeters>
+            <maxHeadingErrorDeg>15.0</maxHeadingErrorDeg>
+            <maxStopSpeedKmh>1.5</maxStopSpeedKmh>
+            <holdDurationSeconds>1.5</holdDurationSeconds>
+        </tolerances>
+
+        <timing>
+            <parTimeSeconds>45</parTimeSeconds>
+            <maxMissionTimeSeconds>180</maxMissionTimeSeconds>
+        </timing>
+    </mission>
+</missionConfig>
